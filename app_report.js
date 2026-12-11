@@ -133,4 +133,11 @@ app.post("/scenario/update/:number", (req, res) => {
   res.redirect('/scenario/' + number);
 });
 
+app.get("/scenario/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( scenario, number ) ) return res.status(404).send('該当するシナリオがありません');
+  scenario.splice( number, 1 );
+  res.redirect('/scenario');
+});
+
 app.listen(8080,() => console.log("Example app listening on port 8080!"));

@@ -18,6 +18,7 @@
     <tr><td>メモ</td><td style="white-space: pre-wrap"><%= data.memo %></td></tr>
   </table>
   <a href="/scenario/edit/<%= id %>">編集</a>
+  <a href="/scenario/delete/<%= id %>" onclick="return confirm('このシナリオを削除しますか？');">削除</a>
   <a href="/scenario">一覧に戻る</a>
 </body>
 </html>
