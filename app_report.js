@@ -86,11 +86,31 @@ app.get("/scenario", (req, res) => {
   res.render('scenario_list', {data: scenario} );
 });
 
+app.get("/scenario/create", (req, res) => {
+  res.redirect('/public/scenario_new.html');
+});
+
 app.get("/scenario/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !hasData( scenario, number ) ) return res.status(404).send('該当するシナリオがありません');
   const detail = scenario[ number ];
   res.render('scenario_detail', {id: number, data: detail} );
+});
+
+app.post("/scenario", (req, res) => {
+  let id = 1;
+  for( const row of scenario ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const title = req.body.title;
+  const author = req.body.author;
+  const players = req.body.players;
+  const time = Number( req.body.time );
+  const difficulty = req.body.difficulty;
+  const played = req.body.played === "true";
+  const memo = req.body.memo;
+  scenario.push( { id: id, title: title, author: author, players: players, time: time, difficulty: difficulty, played: played, memo: memo } );
+  res.redirect('/scenario');
 });
 
 app.listen(8080,() => console.log("Example app listening on port 8080!"));

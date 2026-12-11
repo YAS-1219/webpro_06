@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>シナリオの新規登録</title>
+</head>
+<body>
+    <h2>シナリオの新規登録</h2>
+    <form action="/scenario" method="POST">
+        <p>
+            <label for="title">シナリオ名</label>
+            <input type="text" name="title" id="title" required>
+        </p>
+        <p>
+            <label for="author">作者</label>
+            <input type="text" name="author" id="author" required>
+        </p>
+        <p>
+            <label for="players">推奨人数</label>
+            <input type="text" name="players" id="players" required>
+        </p>
+        <p>
+            <label for="time">想定プレイ時間(時間)</label>
+            <input type="number" name="time" id="time" min="0" step="0.5" required>
+        </p>
+        <p>
+            <label for="difficulty">難易度</label>
+            <input type="text" name="difficulty" id="difficulty" required>
+        </p>
+        <p>
+            <label for="played">プレイ状況</label>
+            <select name="played" id="played">
+                <option value="false" selected>未プレイ</option>
+                <option value="true">プレイ済み</option>
+            </select>
+        </p>
+        <p>
+            <label for="memo">メモ</label>
+            <textarea name="memo" id="memo" rows="4" cols="40"></textarea>
+        </p>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/scenario">一覧に戻る</a>
+</body>
+</html>
