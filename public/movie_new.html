@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>映画の新規登録</title>
+</head>
+<body>
+    <h2>映画の新規登録</h2>
+    <form action="/movie" method="POST">
+        <p>
+            <label for="title">作品名</label>
+            <input type="text" name="title" id="title" required>
+        </p>
+        <p>
+            <label for="director">監督</label>
+            <input type="text" name="director" id="director" required>
+        </p>
+        <p>
+            <label for="year">公開年</label>
+            <input type="number" name="year" id="year" min="1888" required>
+        </p>
+        <p>
+            <label for="genre">ジャンル</label>
+            <input type="text" name="genre" id="genre" required>
+        </p>
+        <p>
+            <label for="rating">評価(1〜5)</label>
+            <select name="rating" id="rating">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </p>
+        <p>
+            <label for="memo">感想</label>
+            <textarea name="memo" id="memo" rows="4" cols="40"></textarea>
+        </p>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/movie">一覧に戻る</a>
+</body>
+</html>

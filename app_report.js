@@ -22,11 +22,30 @@ app.get("/movie", (req, res) => {
   res.render('movie_list', {data: movie} );
 });
 
+app.get("/movie/create", (req, res) => {
+  res.redirect('/public/movie_new.html');
+});
+
 app.get("/movie/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !hasData( movie, number ) ) return res.status(404).send('該当する映画がありません');
   const detail = movie[ number ];
   res.render('movie_detail', {id: number, data: detail} );
+});
+
+app.post("/movie", (req, res) => {
+  let id = 1;
+  for( const row of movie ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const title = req.body.title;
+  const director = req.body.director;
+  const year = Number( req.body.year );
+  const genre = req.body.genre;
+  const rating = Number( req.body.rating );
+  const memo = req.body.memo;
+  movie.push( { id: id, title: title, director: director, year: year, genre: genre, rating: rating, memo: memo } );
+  res.redirect('/movie');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
