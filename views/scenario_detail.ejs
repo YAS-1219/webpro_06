@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %></title>
+</head>
+<body>
+  <h2><%= data.title %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>シナリオ名</td><td><%= data.title %></td></tr>
+    <tr><td>作者</td><td><%= data.author %></td></tr>
+    <tr><td>推奨人数</td><td><%= data.players %></td></tr>
+    <tr><td>想定プレイ時間</td><td><%= data.time %>時間</td></tr>
+    <tr><td>難易度</td><td><%= data.difficulty %></td></tr>
+    <tr><td>プレイ状況</td><td><%= data.played ? 'プレイ済み' : '未プレイ' %></td></tr>
+    <tr><td>メモ</td><td style="white-space: pre-wrap"><%= data.memo %></td></tr>
+  </table>
+  <a href="/scenario">一覧に戻る</a>
+</body>
+</html>

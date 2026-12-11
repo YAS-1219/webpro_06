@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>TRPGシナリオ管理</title>
+</head>
+<body>
+  <h2>TRPGシナリオ管理</h2>
+  <table>
+    <tr><th>ID</th><th>シナリオ名</th><th>推奨人数</th><th>想定プレイ時間</th><th>プレイ状況</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/scenario/<%= number %>"><%= row.title %></a></td>
+        <td><%= row.players %></td>
+        <td><%= row.time %>時間</td>
+        <td><%= row.played ? 'プレイ済み' : '未プレイ' %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+</body>
+</html>

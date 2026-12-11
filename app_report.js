@@ -74,4 +74,23 @@ app.get("/movie/delete/:number", (req, res) => {
   res.redirect('/movie');
 });
 
-app.listen(8080, () => console.log("Example app listening on port 8080!"));
+let scenario = [
+  { id:1, title:"霧の洋館", author:"作者A", players:"2〜4人", time:3, difficulty:"初心者向け", played:true, memo:"探索が中心で回しやすい" },
+  { id:2, title:"深夜の図書館", author:"作者B", players:"1〜2人", time:2, difficulty:"初心者向け", played:true, memo:"短時間で終わる" },
+  { id:3, title:"海辺の診療所", author:"作者C", players:"3〜5人", time:5, difficulty:"中級者向け", played:false, memo:"情報量が多いので事前に整理する" },
+  { id:4, title:"終電のあと", author:"作者A", players:"2〜3人", time:4, difficulty:"中級者向け", played:false, memo:"" },
+  { id:5, title:"星を喰うもの", author:"作者D", players:"4人", time:8, difficulty:"上級者向け", played:false, memo:"ロスト率高め" },
+];
+
+app.get("/scenario", (req, res) => {
+  res.render('scenario_list', {data: scenario} );
+});
+
+app.get("/scenario/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( scenario, number ) ) return res.status(404).send('該当するシナリオがありません');
+  const detail = scenario[ number ];
+  res.render('scenario_detail', {id: number, data: detail} );
+});
+
+app.listen(8080,() => console.log("Example app listening on port 8080!"));
