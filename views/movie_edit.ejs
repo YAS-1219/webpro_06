@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %>の編集</title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/movie/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>作品名</td><td><input type="text" name="title" value="<%= data.title %>" required></td></tr>
+      <tr><td>監督</td><td><input type="text" name="director" value="<%= data.director %>" required></td></tr>
+      <tr><td>公開年</td><td><input type="number" name="year" value="<%= data.year %>" min="1888" required></td></tr>
+      <tr><td>ジャンル</td><td><input type="text" name="genre" value="<%= data.genre %>" required></td></tr>
+      <tr><td>評価(1〜5)</td><td>
+        <select name="rating">
+          <% for( let i = 1; i <= 5; i++ ) { %>
+            <option value="<%= i %>"<% if( data.rating == i ) { %> selected<% } %>><%= i %></option>
+          <% } %>
+        </select>
+      </td></tr>
+      <tr><td>感想</td><td><textarea name="memo" rows="4" cols="40"><%= data.memo %></textarea></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <a href="/movie/<%= id %>">詳細に戻る</a>
+  <a href="/movie">一覧に戻る</a>
+</body>
+</html>

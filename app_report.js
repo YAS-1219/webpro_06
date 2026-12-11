@@ -48,4 +48,23 @@ app.post("/movie", (req, res) => {
   res.redirect('/movie');
 });
 
+app.get("/movie/edit/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( movie, number ) ) return res.status(404).send('該当する映画がありません');
+  const detail = movie[ number ];
+  res.render('movie_edit', {id: number, data: detail} );
+});
+
+app.post("/movie/update/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( movie, number ) ) return res.status(404).send('該当する映画がありません');
+  movie[number].title = req.body.title;
+  movie[number].director = req.body.director;
+  movie[number].year = Number( req.body.year );
+  movie[number].genre = req.body.genre;
+  movie[number].rating = Number( req.body.rating );
+  movie[number].memo = req.body.memo;
+  res.redirect('/movie/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
