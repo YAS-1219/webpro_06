@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>映画鑑賞記録</title>
+</head>
+<body>
+  <h2>映画鑑賞記録</h2>
+  <table>
+    <tr><th>ID</th><th>作品名</th><th>監督</th><th>公開年</th><th>評価</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/movie/<%= number %>"><%= row.title %></a></td>
+        <td><%= row.director %></td>
+        <td><%= row.year %></td>
+        <td><%= row.rating %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+</body>
+</html>
