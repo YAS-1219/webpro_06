@@ -17,6 +17,7 @@
     <tr><td>感想</td><td style="white-space: pre-wrap"><%= data.memo %></td></tr>
   </table>
   <a href="/movie/edit/<%= id %>">編集</a>
+  <a href="/movie/delete/<%= id %>" onclick="return confirm('この映画を削除しますか？');">削除</a>
   <a href="/movie">一覧に戻る</a>
 </body>
 </html>

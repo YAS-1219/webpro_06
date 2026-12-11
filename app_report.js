@@ -67,4 +67,11 @@ app.post("/movie/update/:number", (req, res) => {
   res.redirect('/movie/' + number);
 });
 
+app.get("/movie/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( movie, number ) ) return res.status(404).send('該当する映画がありません');
+  movie.splice( number, 1 );
+  res.redirect('/movie');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
