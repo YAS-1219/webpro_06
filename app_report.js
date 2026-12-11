@@ -113,4 +113,24 @@ app.post("/scenario", (req, res) => {
   res.redirect('/scenario');
 });
 
+app.get("/scenario/edit/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( scenario, number ) ) return res.status(404).send('該当するシナリオがありません');
+  const detail = scenario[ number ];
+  res.render('scenario_edit', {id: number, data: detail} );
+});
+
+app.post("/scenario/update/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( scenario, number ) ) return res.status(404).send('該当するシナリオがありません');
+  scenario[number].title = req.body.title;
+  scenario[number].author = req.body.author;
+  scenario[number].players = req.body.players;
+  scenario[number].time = Number( req.body.time );
+  scenario[number].difficulty = req.body.difficulty;
+  scenario[number].played = req.body.played === "true";
+  scenario[number].memo = req.body.memo;
+  res.redirect('/scenario/' + number);
+});
+
 app.listen(8080,() => console.log("Example app listening on port 8080!"));
