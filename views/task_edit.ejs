@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %>の編集</title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/task/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>科目名</td><td><input type="text" name="subject" value="<%= data.subject %>" required></td></tr>
+      <tr><td>課題名</td><td><input type="text" name="title" value="<%= data.title %>" required></td></tr>
+      <tr><td>締切日</td><td><input type="date" name="deadline" value="<%= data.deadline %>" required></td></tr>
+      <tr><td>状態</td><td>
+        <select name="status">
+          <% for( const s of ['未着手', '作業中', '提出済'] ) { %>
+            <option value="<%= s %>"<% if( data.status == s ) { %> selected<% } %>><%= s %></option>
+          <% } %>
+        </select>
+      </td></tr>
+      <tr><td>メモ</td><td><textarea name="memo" rows="4" cols="40"><%= data.memo %></textarea></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <a href="/task/<%= id %>">詳細に戻る</a>
+  <a href="/task">一覧に戻る</a>
+</body>
+</html>

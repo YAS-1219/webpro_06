@@ -177,4 +177,22 @@ app.post("/task", (req, res) => {
   res.redirect('/task');
 });
 
+app.get("/task/edit/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( task, number ) ) return res.status(404).send('該当する課題がありません');
+  const detail = task[ number ];
+  res.render('task_edit', {id: number, data: detail} );
+});
+
+app.post("/task/update/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( task, number ) ) return res.status(404).send('該当する課題がありません');
+  task[number].subject = req.body.subject;
+  task[number].title = req.body.title;
+  task[number].deadline = req.body.deadline;
+  task[number].status = req.body.status;
+  task[number].memo = req.body.memo;
+  res.redirect('/task/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
