@@ -140,4 +140,23 @@ app.get("/scenario/delete/:number", (req, res) => {
   res.redirect('/scenario');
 });
 
-app.listen(8080,() => console.log("Example app listening on port 8080!"));
+let task = [
+  { id:1, subject:"Webプログラミング", title:"基本的なデータ表示のWebアプリ開発", deadline:"2026-12-26", status:"作業中", memo:"仕様書はMarkdown" },
+  { id:2, subject:"英語", title:"単語テストの準備", deadline:"2027-01-08", status:"未着手", memo:"" },
+  { id:3, subject:"線形代数", title:"演習問題", deadline:"2027-01-12", status:"未着手", memo:"行列式の範囲" },
+  { id:4, subject:"物理学実験", title:"実験レポート", deadline:"2026-12-18", status:"提出済", memo:"グラフを忘れずに付ける" },
+  { id:5, subject:"情報倫理", title:"小レポート", deadline:"2026-12-11", status:"提出済", memo:"" },
+];
+
+app.get("/task", (req, res) => {
+  res.render('task_list', {data: task} );
+});
+
+app.get("/task/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( task, number ) ) return res.status(404).send('該当する課題がありません');
+  const detail = task[ number ];
+  res.render('task_detail', {id: number, data: detail} );
+});
+
+app.listen(8080, () => console.log("Example app listening on port 8080!"));

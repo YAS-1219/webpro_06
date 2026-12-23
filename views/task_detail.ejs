@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %></title>
+</head>
+<body>
+  <h2><%= data.title %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>科目名</td><td><%= data.subject %></td></tr>
+    <tr><td>課題名</td><td><%= data.title %></td></tr>
+    <tr><td>締切日</td><td><%= data.deadline %></td></tr>
+    <tr><td>状態</td><td><%= data.status %></td></tr>
+    <tr><td>メモ</td><td style="white-space: pre-wrap"><%= data.memo %></td></tr>
+  </table>
+  <a href="/task">一覧に戻る</a>
+</body>
+</html>
