@@ -195,4 +195,11 @@ app.post("/task/update/:number", (req, res) => {
   res.redirect('/task/' + number);
 });
 
+app.get("/task/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !hasData( task, number ) ) return res.status(404).send('該当する課題がありません');
+  task.splice( number, 1 );
+  res.redirect('/task');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

@@ -16,6 +16,7 @@
     <tr><td>メモ</td><td style="white-space: pre-wrap"><%= data.memo %></td></tr>
   </table>
   <a href="/task/edit/<%= id %>">編集</a>
+  <a href="/task/delete/<%= id %>" onclick="return confirm('この課題を削除しますか？');">削除</a>
   <a href="/task">一覧に戻る</a>
 </body>
 </html>
