@@ -152,11 +152,29 @@ app.get("/task", (req, res) => {
   res.render('task_list', {data: task} );
 });
 
+app.get("/task/create", (req, res) => {
+  res.redirect('/public/task_new.html');
+});
+
 app.get("/task/:number", (req, res) => {
   const number = Number( req.params.number );
   if( !hasData( task, number ) ) return res.status(404).send('該当する課題がありません');
   const detail = task[ number ];
   res.render('task_detail', {id: number, data: detail} );
+});
+
+app.post("/task", (req, res) => {
+  let id = 1;
+  for( const row of task ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const subject = req.body.subject;
+  const title = req.body.title;
+  const deadline = req.body.deadline;
+  const status = req.body.status;
+  const memo = req.body.memo;
+  task.push( { id: id, subject: subject, title: title, deadline: deadline, status: status, memo: memo } );
+  res.redirect('/task');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
