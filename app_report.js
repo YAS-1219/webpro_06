@@ -75,11 +75,11 @@ app.get("/movie/delete/:number", (req, res) => {
 });
 
 let scenario = [
-  { id:1, title:"霧の洋館", author:"作者A", players:"2〜4人", time:3, difficulty:"初心者向け", played:true, memo:"探索が中心で回しやすい" },
-  { id:2, title:"深夜の図書館", author:"作者B", players:"1〜2人", time:2, difficulty:"初心者向け", played:true, memo:"短時間で終わる" },
-  { id:3, title:"海辺の診療所", author:"作者C", players:"3〜5人", time:5, difficulty:"中級者向け", played:false, memo:"情報量が多いので事前に整理する" },
-  { id:4, title:"終電のあと", author:"作者A", players:"2〜3人", time:4, difficulty:"中級者向け", played:false, memo:"" },
-  { id:5, title:"星を喰うもの", author:"作者D", players:"4人", time:8, difficulty:"上級者向け", played:false, memo:"ロスト率高め" },
+  { id:1, title:"カノヨ街", author:"七篠K", players:"4人", time:15, difficulty:"高", played:true, memo:"現代日本が舞台の和風アドベンチャー，秘匿HOあり" },
+  { id:2, title:"オルターエゴ", author:"茶々丸", players:"2人", time:4, difficulty:"低", played:true, memo:"現代日本が舞台のクローズド，秘匿HOあり" },
+  { id:3, title:"勇者に世界は救えない", author:"もとみや", players:"2人", time:15, difficulty:"低〜高", played:true, memo:"近世ファンタジー世界が舞台，結末の分岐あり" },
+  { id:4, title:"半透明の月", author:"品口凸凹", players:"1〜3人", time:20, difficulty:"高", played:true, memo:"島が舞台，選択によって時間が変わる" },
+  { id:5, title:"墜落するサルヴァトーレ", author:"うみのみくも，竹裏とと", players:"4人", time:12, difficulty:"中", played:true, memo:"現代日本が舞台のシティ，個別HOあり" },
 ];
 
 app.get("/scenario", (req, res) => {
