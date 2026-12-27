@@ -141,11 +141,11 @@ app.get("/scenario/delete/:number", (req, res) => {
 });
 
 let task = [
-  { id:1, subject:"Webプログラミング", title:"基本的なデータ表示のWebアプリ開発", deadline:"2026-12-26", status:"作業中", memo:"仕様書はMarkdown" },
-  { id:2, subject:"英語", title:"単語テストの準備", deadline:"2027-01-08", status:"未着手", memo:"" },
-  { id:3, subject:"線形代数", title:"演習問題", deadline:"2027-01-12", status:"未着手", memo:"行列式の範囲" },
-  { id:4, subject:"物理学実験", title:"実験レポート", deadline:"2026-12-18", status:"提出済", memo:"グラフを忘れずに付ける" },
-  { id:5, subject:"情報倫理", title:"小レポート", deadline:"2026-12-11", status:"提出済", memo:"" },
+  { id:1, subject:"Webプログラミング", title:"基本的なデータ表示のWebアプリ開発", deadline:"2026-12-27", status:"作業中", memo:"仕様書はMarkdown" },
+  { id:2, subject:"アジャイルワーク1", title:"結合課題レポート", deadline:"2026-12-08", status:"提出済", memo:"" },
+  { id:3, subject:"英語表現2c", title:"スピーチ関連資料", deadline:"2026-12-17", status:"提出済", memo:"" },
+  { id:4, subject:"英語表現2c", title:"講義のフィードバック", deadline:"2026-12-20", status:"提出済", memo:"" },
+  { id:5, subject:"英語表現2c", title:"レポート課題⑬", deadline:"2026-12-24", status:"提出済", memo:"" },
 ];
 
 app.get("/task", (req, res) => {
